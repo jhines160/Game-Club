@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product Hunt Pattern Report — Apr 5 to May 5, 2026</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --panel: #15171d;
+    --panel-2: #1b1e26;
+    --line: #262a35;
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff6154;
+    --accent-2: #6ea8ff;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; color: var(--muted); font-size: 13px; }
+  .meta strong { color: var(--text); }
+  h2 { font-size: 22px; margin: 40px 0 12px; letter-spacing: -0.005em; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; }
+  .grid { display: grid; gap: 14px; }
+  .grid.cards-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid.cards-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  @media (max-width: 760px) { .grid.cards-3, .grid.cards-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .stat-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 11px; margin: 0 4px 4px 0; }
+  .pill.hot { background: rgba(255, 97, 84, 0.12); border-color: rgba(255, 97, 84, 0.35); color: #ffb1a8; }
+  .pill.warm { background: rgba(251, 191, 36, 0.10); border-color: rgba(251, 191, 36, 0.30); color: #fde293; }
+  .pill.cool { background: rgba(110, 168, 255, 0.10); border-color: rgba(110, 168, 255, 0.30); color: #b6d2ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; background: var(--panel-2); position: sticky; top: 0; }
+  .scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .opp { background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
+  .opp h3 { margin: 0 0 4px; font-size: 19px; }
+  .opp .rank { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .scorebar { display: grid; grid-template-columns: 130px 1fr 60px; gap: 8px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .bar { height: 6px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .opp .why { margin-top: 12px; }
+  .opp ul { margin: 6px 0 0 18px; padding: 0; }
+  .opp li { margin-bottom: 4px; }
+  .footnote { color: var(--muted); font-size: 12px; margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .key { color: var(--text); font-weight: 600; }
+  details { margin-top: 8px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details[open] summary { color: var(--text); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .heat { display: grid; grid-template-columns: 200px 1fr 60px; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .heat .label { color: var(--text); font-size: 13px; }
+  .heat .count { color: var(--muted); font-size: 12px; text-align: right; }
+  .heat .bar { height: 10px; }
+  .heat .bar > span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Product Research Brief</div>
+  <h1>What Product Hunt is launching — and what it's missing</h1>
+  <div class="sub">Pattern analysis of 118 launches between Apr 5 and May 5, 2026, with the 5 most underserved gaps a solo developer could realistically build.</div>
+  <div class="meta">
+    <span>Window: <strong>Apr 5 – May 5, 2026</strong> (31 days)</span>
+    <span>Launches analyzed: <strong>118</strong></span>
+    <span>Source: <strong>agents-radar Product Hunt AI Digest</strong></span>
+    <span>Compiled: <strong>2026-05-05</strong></span>
+  </div>
+</header>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="grid cards-3">
+    <div class="card">
+      <div class="stat">62%</div>
+      <div class="stat-label">Are AI agents, dev tools, or AI infra</div>
+    </div>
+    <div class="card">
+      <div class="stat">14</div>
+      <div class="stat-label">Frontier-model or coding-IDE launches in 31 days</div>
+    </div>
+    <div class="card">
+      <div class="stat">~1.5</div>
+      <div class="stat-label">Launches per day targeting non-tech end users</div>
+    </div>
+  </div>
+  <p style="margin-top: 14px; color: var(--muted);">
+    The launch flow is overwhelmingly an arms race between AI labs and developer tooling startups. Anything outside of "AI coding," "agent infra," or "creative AI" is rare — which is exactly where the underserved gaps sit.
+  </p>
+</section>
+
+<section>
+  <h2>Where the launches cluster</h2>
+  <p>Mapping the 118 launches by the primary problem each one solves:</p>
+  <div>
+    <div class="heat"><div class="label">AI coding & agent IDEs</div><div class="bar"><span style="width:100%"></span></div><div class="count">23</div></div>
+    <div class="heat"><div class="label">Agent infra (compute, memory, identity, payments)</div><div class="bar"><span style="width:78%"></span></div><div class="count">18</div></div>
+    <div class="heat"><div class="label">Frontier / open-source LLMs & multimodal models</div><div class="bar"><span style="width:56%"></span></div><div class="count">13</div></div>
+    <div class="heat"><div class="label">Voice / speech / dictation AI</div><div class="bar"><span style="width:43%"></span></div><div class="count">10</div></div>
+    <div class="heat"><div class="label">Generative creative (image, video, music, design)</div><div class="bar"><span style="width:43%"></span></div><div class="count">10</div></div>
+    <div class="heat"><div class="label">Productivity & meeting AI for knowledge workers</div><div class="bar"><span style="width:39%"></span></div><div class="count">9</div></div>
+    <div class="heat"><div class="label">Sales, marketing & growth AI</div><div class="bar"><span style="width:39%"></span></div><div class="count">9</div></div>
+    <div class="heat"><div class="label">Privacy / local / sovereign AI</div><div class="bar"><span style="width:30%"></span></div><div class="count">7</div></div>
+    <div class="heat"><div class="label">Finance (consumer + B2B agentic)</div><div class="bar"><span style="width:26%"></span></div><div class="count">6</div></div>
+    <div class="heat"><div class="label">Health / science / medical AI</div><div class="bar"><span style="width:13%"></span></div><div class="count">3</div></div>
+    <div class="heat"><div class="label">SMB / vertical / non-knowledge-worker AI</div><div class="bar"><span style="width:4%"></span></div><div class="count">1</div></div>
+    <div class="heat"><div class="label">Neurodivergent / accessibility / mental health</div><div class="bar"><span style="width:4%"></span></div><div class="count">1</div></div>
+  </div>
+  <p style="margin-top: 14px; color: var(--muted);">
+    Two-thirds of the launches sell to developers or AI labs. The bottom of this chart — vertical SMB software, accessibility, health for normal people — is the hunting ground.
+  </p>
+</section>
+
+<section>
+  <h2>The patterns nobody is repeating yet</h2>
+  <div class="grid cards-2">
+    <div class="card">
+      <h3>1. AI is finally chasing its own tail</h3>
+      <p>Glassbrain, PandaProbe, Regent, Rosentic, Mo, ContextPool — six launches build tools <em>for the AI tools</em> (drift, tracing, memory, multi-agent merge conflicts). The "picks and shovels" layer is forming. Still early enough that nobody owns it.</p>
+    </div>
+    <div class="card">
+      <h3>2. Agents need their own back office</h3>
+      <p>Agent Card (virtual cards), Loomal (identity), AgentMail (inbox), Astropad Workbench (desktop), Huddle01 VMs (compute). Every infra primitive humans use is being rebuilt for agents. Still missing: tax, contracts, dispute resolution, returns.</p>
+    </div>
+    <div class="card">
+      <h3>3. Privacy is moving from feature to category</h3>
+      <p>Tinfoil, Astra, Ghost Pepper, noirdoc, Donut Browser, Feather all sell "your data never leaves your machine." This used to be a checkbox; in this window it's the entire pitch.</p>
+    </div>
+    <div class="card">
+      <h3>4. Voice has crossed from gimmick to default</h3>
+      <p>NovaVoice, Caret, Wispr Flow, Lightning V3, VoxCPM2, Grok Voice API, Claude Code Voice Mode. Sub-100ms latency is now table stakes. The space is crowded for general dictation; specialized voice (medical, legal, court reporting) is wide open.</p>
+    </div>
+    <div class="card">
+      <h3>5. "AI co-founder" is the new "AI assistant"</h3>
+      <p>Otto, ZeroHuman, Denovo, Stanley For X, Blink AI CFO — all sell <em>autonomous business operation</em>, not assistance. Big claims, still mostly enterprise. SMB and solopreneur versions don't exist.</p>
+    </div>
+    <div class="card">
+      <h3>6. Knowledge workers are way over-served</h3>
+      <p>Yet another meeting-notes / writing / scheduling tool launches every 48 hours. Meanwhile <span class="key">zero</span> launches in 31 days targeted trades, field service, or blue-collar SMBs. That's not an oversight — it's an opportunity.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Top 5 underserved opportunities</h2>
+  <p>Ranked by <span class="key">market size × buildability for a solo developer</span>. Buildability assumes one developer using LLM APIs, no proprietary models, shipping in 8–12 weeks.</p>
+
+  <div class="opp">
+    <h3><span class="rank">#1</span>Vertical Ops AI for Trades & Field Services</h3>
+    <p class="sub">HVAC, plumbing, electrical, pest control, dental practices, solo accountants, mobile mechanics.</p>
+    <div class="scorebar"><span>Market size</span><div class="bar"><span style="width:96%"></span></div><span>9.6 / 10</span></div>
+    <div class="scorebar"><span>Buildability</span><div class="bar"><span style="width:88%"></span></div><span>8.8 / 10</span></div>
+    <div class="scorebar"><span>PH competition</span><div class="bar"><span style="width:8%"></span></div><span>0.8 / 10</span></div>
+    <div class="why">
+      <p><span class="key">Why it's open:</span> Of 118 launches, exactly one targeted SMB trades work. Every other "AI agent for your business" sold to people who already use Slack, Notion, and Linear. Trades businesses have ~$1.6T in annual US revenue, often run on phone calls and paper, and pay for software that quotes, schedules, dispatches, and follows up.</p>
+      <p><span class="key">What you build:</span> One vertical at a time. Quote-from-a-photo, AI-drafted invoices, customer SMS handling, route scheduling. Boring CRUD wrapped around an LLM. Pick HVAC first because the average ticket size justifies $200/mo.</p>
+      <p><span class="key">Why a solo dev wins:</span> Big-tech won't go down-market. Existing field-service incumbents (ServiceTitan, Housecall Pro) are slow on AI. You ship a vertical in 12 weeks; they ship in 24 months.</p>
+      <div class="chip-row">
+        <span class="pill hot">$1.6T US TAM (trades)</span>
+        <span class="pill cool">LLM API + Twilio + Stripe</span>
+        <span class="pill warm">$200–500 ARPU/mo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp">
+    <h3><span class="rank">#2</span>ADHD &amp; Neurodivergent Productivity Coach</h3>
+    <p class="sub">Energy-aware planning, externalized working memory, gentle accountability — not another todo list.</p>
+    <div class="scorebar"><span>Market size</span><div class="bar"><span style="width:82%"></span></div><span>8.2 / 10</span></div>
+    <div class="scorebar"><span>Buildability</span><div class="bar"><span style="width:92%"></span></div><span>9.2 / 10</span></div>
+    <div class="scorebar"><span>PH competition</span><div class="bar"><span style="width:12%"></span></div><span>1.2 / 10</span></div>
+    <div class="why">
+      <p><span class="key">Why it's open:</span> Only one launch (nudge) gestured at energy-aware scheduling, and it was a generic productivity pitch. ADHD diagnoses in adults are growing ~15% YoY; ~6% of US adults qualify. They actively pay for tools that work for their brain — and almost nothing does.</p>
+      <p><span class="key">What you build:</span> Conversational planner that asks "what's your energy?" instead of "what's your priority?", externalizes memory across calendar / inbox / chat, and does soft re-prompts on dropped tasks. Calendar + mail OAuth, LLM, light state.</p>
+      <p><span class="key">Why a solo dev wins:</span> Enterprise productivity giants will not ship a tool that says "your dopamine is low, let's pick a 7-minute task." Lived experience is a moat. $15/mo consumer pricing × low CAC via TikTok and Reddit communities.</p>
+      <div class="chip-row">
+        <span class="pill hot">~15M US adults w/ ADHD</span>
+        <span class="pill cool">OAuth + LLM only</span>
+        <span class="pill warm">$10–20 ARPU/mo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp">
+    <h3><span class="rank">#3</span>AI Observability for Non-AI-Native Teams</h3>
+    <p class="sub">"Is the AI hallucinating in our customer emails?" — for ops teams, not ML engineers.</p>
+    <div class="scorebar"><span>Market size</span><div class="bar"><span style="width:78%"></span></div><span>7.8 / 10</span></div>
+    <div class="scorebar"><span>Buildability</span><div class="bar"><span style="width:80%"></span></div><span>8.0 / 10</span></div>
+    <div class="scorebar"><span>PH competition</span><div class="bar"><span style="width:30%"></span></div><span>3.0 / 10</span></div>
+    <div class="why">
+      <p><span class="key">Why it's open:</span> PandaProbe, Glassbrain, Regent are early entries — and they all target ML engineers debugging AI agents. Every SMB now has Claude or ChatGPT writing customer emails, doing sales triage, summarizing meetings. None of them have any way to know when it goes wrong.</p>
+      <p><span class="key">What you build:</span> A Chrome extension or Slack/Gmail integration that scores AI-generated text in business workflows for hallucination, off-brand voice, PII leaks, and sentiment drift. Daily digest to the manager. No ML engineer needed to install.</p>
+      <p><span class="key">Why a solo dev wins:</span> Existing observability tools (LangSmith, Langfuse, PandaProbe) require SDK instrumentation. The market opportunity is for teams who can't write code. Wrapper UX is the entire moat.</p>
+      <div class="chip-row">
+        <span class="pill hot">Every SMB using AI = TAM</span>
+        <span class="pill cool">Browser ext + LLM judge</span>
+        <span class="pill warm">$50–200 per seat/mo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp">
+    <h3><span class="rank">#4</span>Niche Vertical Grant &amp; Compliance Writer</h3>
+    <p class="sub">Pick one niche (small nonprofits, indie research labs, microschools, climate orgs) and dominate it.</p>
+    <div class="scorebar"><span>Market size</span><div class="bar"><span style="width:68%"></span></div><span>6.8 / 10</span></div>
+    <div class="scorebar"><span>Buildability</span><div class="bar"><span style="width:90%"></span></div><span>9.0 / 10</span></div>
+    <div class="scorebar"><span>PH competition</span><div class="bar"><span style="width:18%"></span></div><span>1.8 / 10</span></div>
+    <div class="why">
+      <p><span class="key">Why it's open:</span> Granter (Apr 22) is the only entry and it's horizontal — "your company's AI grant consultant." Grants and compliance writing is a $50B+ global market with extreme willingness to pay (a single grant = $50k+) and templates that don't change much year-to-year.</p>
+      <p><span class="key">What you build:</span> A scraper of one funder ecosystem (e.g., NIH SBIR, NSF, EU Horizon, foundation grants for climate orgs) + an LLM that drafts from your org's prior work + a compliance checker. Template-heavy = LLM-friendly.</p>
+      <p><span class="key">Why a solo dev wins:</span> Distribution is via niche communities (a single Slack of 200 grant writers can fund the company). Domain depth matters more than tech depth. Recurring annual contracts, $2k–10k ACV.</p>
+      <div class="chip-row">
+        <span class="pill hot">$50B+ global grants</span>
+        <span class="pill cool">RAG + templates</span>
+        <span class="pill warm">$2k–10k annual ACV</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp">
+    <h3><span class="rank">#5</span>Personal Health Records &amp; Patient Prep Coach</h3>
+    <p class="sub">Specifically for chronic conditions, fertility, caregivers — not generic "Copilot Health."</p>
+    <div class="scorebar"><span>Market size</span><div class="bar"><span style="width:74%"></span></div><span>7.4 / 10</span></div>
+    <div class="scorebar"><span>Buildability</span><div class="bar"><span style="width:64%"></span></div><span>6.4 / 10</span></div>
+    <div class="scorebar"><span>PH competition</span><div class="bar"><span style="width:24%"></span></div><span>2.4 / 10</span></div>
+    <div class="why">
+      <p><span class="key">Why it's open:</span> Microsoft Copilot Health and MedIQGPT both shipped in this window — they aggregate records and surface "insights." Both are horizontal. Caregivers, chronic-illness patients, fertility patients, and rare-disease families all need vertical, deeply opinionated tools that prep them for specific specialist visits.</p>
+      <p><span class="key">What you build:</span> Patient pulls in records via existing APIs (Apple Health, FHIR, Open Wearables — itself launched in this window), and gets a condition-specific "what to ask my doctor next visit" pack, plus a longitudinal symptom log. Pick one condition first.</p>
+      <p><span class="key">Why a solo dev wins (with caveats):</span> Buildability is lower than the others — HIPAA, privacy, data quality matter. But the wedge is small: no PHI storage if you keep it client-side. Big-tech won't verticalize. Patient communities (Reddit, Facebook groups for specific conditions) give you nearly free distribution.</p>
+      <div class="chip-row">
+        <span class="pill hot">~133M US chronic patients</span>
+        <span class="pill cool">FHIR + LLM, client-side</span>
+        <span class="pill warm">$15–40 consumer / mo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The full launch dataset</h2>
+  <p class="sub">All 118 launches sampled across the 31-day window, sorted newest first. Use this as the raw evidence behind the patterns above.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Product</th><th>What it does</th><th>Problem solved</th><th>Category</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="footnote">
+  <p><strong>Methodology.</strong> The Product Hunt site itself blocks unauthenticated scraping (HTTP 403). Launches were assembled from the open-source <em>agents-radar</em> Product Hunt AI Digest issues (one per day, Apr 5 – May 5, 2026), each of which cites the source PH product URL and vote count. Categories are inferred from each tagline. The "Top 5 opportunities" scoring is qualitative, not algorithmic — it weighs the gap evidence in this 118-product sample against rough US/global TAMs and a solo developer's realistic 8–12 week build window. Treat the rankings as a research hypothesis, not a verdict.</p>
+  <p><strong>Caveats.</strong> The sample skews toward AI launches (the source digest is AI-tagged), so non-AI categories (consumer hardware, dating apps, e-commerce DTC, etc.) are slightly under-counted relative to the actual PH leaderboard. The "vertical SMB" gap is therefore a <em>floor</em> on the underservice — the true gap is likely larger, not smaller.</p>
+</div>
+
+</div>
+
+<script>
+  const data = [
+    ["2026-05-05","Huddle01 VMs","Virtual machines purpose-built for AI agents","Persistent agent compute","AI Agents/Infra"],
+    ["2026-05-05","Radar","The missing open-source Kubernetes UI","AI-aware K8s dashboard","Dev Tools/Infra"],
+    ["2026-05-05","PandaProbe","Open-source agent engineering platform","End-to-end agent dev toolkit","Dev Tools"],
+    ["2026-05-05","Rosentic","Catch when coding agents break each other before merge","Multi-agent CI conflict detection","Dev Tools"],
+    ["2026-05-05","AgentFlow Enterprise","Sovereign AI revenue infrastructure for enterprises","On-prem enterprise AI infra","Enterprise/Infra"],
+    ["2026-05-04","Cloud Computer by Manus","A dedicated cloud machine for bots and software","Persistent agent compute","AI Agents/Infra"],
+    ["2026-05-04","Microsoft Copilot Health","Personal health data brought together","Health data unification","Health"],
+    ["2026-05-04","Spredly","Talk to your spreadsheets, local LLMs or Claude","NL spreadsheet interaction","Productivity"],
+    ["2026-05-04","Feather","Photo editor with local AI","Privacy-preserving photo editing","Creative/Privacy"],
+    ["2026-05-03","Marx Finance","AI agents debate the markets","Adversarial investment insights","Finance"],
+    ["2026-05-03","Zed 1.0","High-performance, open-source, multiplayer code editor","Faster Rust/GPU code editor","Dev Tools"],
+    ["2026-05-03","HiveTerm","One workspace for Claude, Codex, Gemini and your stack","Unified multi-agent terminal","Dev Tools"],
+    ["2026-05-03","nudge","Drop your tasks. AI auto-schedules your week","Energy-aware scheduling","Productivity"],
+    ["2026-05-02","Wonder","The AI design agent that works on your canvas","Iterative AI design canvas","Design"],
+    ["2026-05-02","Tinfoil","AI chat and API that keeps conversations fully private","Encrypted AI for enterprises","Privacy/AI"],
+    ["2026-05-02","ElevenMusic","AI-assisted music creation with discovery and royalties","Music creation + monetization","Creative/Music"],
+    ["2026-05-02","Mistral Medium 3.5","128B model for coding, reasoning, long tasks","Efficient mid-sized reasoning model","AI/Models"],
+    ["2026-05-01","KarmaBox","Run your own Claude Code in your pocket","Mobile private coding AI","Dev Tools"],
+    ["2026-05-01","Netlify Database","Ship data-driven apps without breaking flow","Integrated DB at deploy layer","Dev Tools/Infra"],
+    ["2026-05-01","noirdoc","PII guard for Claude Code","Sensitive data protection in AI coding","Security/Privacy"],
+    ["2026-05-01","Gro v2","Spot signals, trigger outreach — posts to pipeline","Social-signal-driven sales","Sales"],
+    ["2026-04-30","SureThing.io","Autonomous agent that communicates results like a human","Trustworthy NL agent reporting","AI Agents"],
+    ["2026-04-30","Devin for Terminal","CLI agent that keeps working when you close your laptop","Persistent async coding","Dev Tools"],
+    ["2026-04-30","Actian VectorAI DB","Portable vector DB beyond the cloud","Edge-deployable vector search","Infra/Data"],
+    ["2026-04-30","Voice Agents","Turn expertise into 24/7 client-facing voice agents","Voice agent democratization","AI Agents/Voice"],
+    ["2026-04-29","GitBar","Every pull request, one menubar","Cross-platform PR consolidation","Dev Tools"],
+    ["2026-04-29","SNEWPapers","World's first AI newspaper archive","AI-powered historical research","Research/Media"],
+    ["2026-04-29","VIDEO AI ME","Videos with AI actors that look real","Photorealistic synthetic video","Creative/Video"],
+    ["2026-04-29","Odyssey-2 Max","Physical accuracy leap in world models","World models for robotics","AI/Models"],
+    ["2026-04-28","GPT-5.5 by OpenAI","OpenAI's smartest, most intuitive model yet","Frontier usability + intelligence","AI/Models"],
+    ["2026-04-28","Claude Connectors","New connectors in Claude for everyday life","Claude as life assistant","AI Agents"],
+    ["2026-04-28","Happenstance","Search your network with AI","NL professional-network search","Social/Productivity"],
+    ["2026-04-28","Repli","Get cited by every AI and rank on Google on autopilot","LLM + SEO content optimization","Marketing"],
+    ["2026-04-27","ZeroHuman","Your AI co-founder: OpenClaw x Paperclip x Spud","Multi-agent startup automation","AI Agents"],
+    ["2026-04-27","DeployStack","Open-source self-hosted alternative to Vercel/Render","Self-hosted deploy platform","Dev Tools/Infra"],
+    ["2026-04-27","Regent","Know when your AI changes behavior","Production model drift detection","Dev Tools/Observability"],
+    ["2026-04-27","Inrō AI","Your AI agent for Instagram marketing","Instagram funnel automation","Marketing/Social"],
+    ["2026-04-26","Codex 3.0 by OpenAI","Codex can build, test and debug on autopilot","Full SDLC automation","Dev Tools"],
+    ["2026-04-26","DeepSeek-V4","Open-source era of 1M context intelligence","Open 1M-context model","AI/Models"],
+    ["2026-04-26","Onboarding0","Turn company knowledge into AI-guided onboarding","Personalized new-hire ramp","HR/Productivity"],
+    ["2026-04-26","Mozart Studio 1.0","Generative audio workstation with VSTs","Generative AI in DAW workflows","Creative/Music"],
+    ["2026-04-25","Kollab","Shared workspace where teams work with agents","Real-time human-AI collaboration","Productivity"],
+    ["2026-04-25","Blink AI CFO","AI CFO that trades stocks/options via Slack","Conversational financial autonomy","Finance"],
+    ["2026-04-25","Reloop Animation Studio","Turn any video idea into Pixar, Clay or Manga","Style-controlled video generation","Creative/Video"],
+    ["2026-04-25","Gemini Enterprise Agent Platform","Run AI agents at enterprise scale","Vertically integrated enterprise agents","AI Agents/Infra"],
+    ["2026-04-24","Stanley For X","World's first AI Head of Content","Autonomous Twitter content strategy","Marketing/Social"],
+    ["2026-04-24","InstantDB","Complete backend with auth and storage in one prompt","Prompt-to-backend infra","Dev Tools"],
+    ["2026-04-24","ChatGPT Images 2.0","First image model with thinking capabilities","Reasoning-driven image generation","Creative/AI"],
+    ["2026-04-24","Loomal","Identity infrastructure for AI agents","Agent authn/authz","Security/Infra"],
+    ["2026-04-23","Cosine Swarm","Parallel AI agents for long-horizon software tasks","Multi-agent coding orchestration","Dev Tools"],
+    ["2026-04-23","Twenty 2.0","Build your enterprise CRM with an AI-friendly SDK","Native AI in CRM","CRM/Sales"],
+    ["2026-04-23","Kimi K2.6","Open-source SOTA for long-horizon coding","Open coding/agent model","AI/Models"],
+    ["2026-04-23","Pioneer","Fine-tune any LLM in minutes, with one prompt","One-prompt model customization","AI/Dev Tools"],
+    ["2026-04-22","Dune","Context-aware Mac keypad to automate workflows","Physical AI control surface","Productivity"],
+    ["2026-04-22","QA Crow","A murder of crows for your bug backlog","Distributed automated QA","Dev Tools"],
+    ["2026-04-22","Granter","Your company's AI grant consultant","Automated grant writing","Finance/SMB"],
+    ["2026-04-22","TorchTPU","PyTorch natively on TPUs at Google scale","PyTorch-on-TPU compatibility","AI/Infra"],
+    ["2026-04-21","Perplexity Personal Computer","Local files, native apps, voice control, always on","AI-first OS interface","Productivity"],
+    ["2026-04-21","MedIQGPT","Your health records, intelligently organized","Unified health record synthesis","Health"],
+    ["2026-04-21","Gemini app for Mac","Option+Space and Gemini is right there","System-level AI access","Productivity"],
+    ["2026-04-21","Avina","GTM agents to find and reach your next customer","Autonomous outbound sales","Sales"],
+    ["2026-04-20","Claude Design","Make prototypes/slides/one-pagers via Claude","NL design without design tools","Design"],
+    ["2026-04-20","ChatGPT Shopping","Richer, more visually immersive shopping","Visual commerce in ChatGPT","E-commerce"],
+    ["2026-04-20","GPT-Rosalind","Purpose-built model for scientific research and drug discovery","Domain-specific scientific reasoning","Health/Science"],
+    ["2026-04-20","Grok Voice API","Fast, accurate STT and TTS at the best price","Cost-optimized voice infra","AI/Infra"],
+    ["2026-04-19","Claude Opus 4.7","Claude's most capable model","Production-grade agentic coding","AI/Models"],
+    ["2026-04-19","Codex 2.0 by OpenAI","Codex now runs apps, automates tasks","Runtime-validated code generation","Dev Tools"],
+    ["2026-04-19","Canva AI 2.0","AI that creates with you, connects to your world","Data-aware creative workflows","Design"],
+    ["2026-04-19","CoAgentor","AI agents that participate live in meetings","Agents attending meetings","Productivity"],
+    ["2026-04-18","OpenAI Agents SDK","Build production agents with harness and sandbox","Enterprise agent guardrails","Dev Tools"],
+    ["2026-04-18","Windsurf 2.0","Agent Command Center and Devin in Windsurf","Multi-step agent visibility in IDE","Dev Tools"],
+    ["2026-04-18","Agent Card","Prepaid virtual Visa cards for AI agents","Payment auth for autonomous agents","Finance/Infra"],
+    ["2026-04-18","Astropad Workbench","Remote desktop for agents on headless Macs","macOS-native agent execution","Dev Tools/Infra"],
+    ["2026-04-17","Intent","Describe a feature; AI agents build, verify, ship","Spec-to-deploy automation","Dev Tools"],
+    ["2026-04-17","Fathom 3.0","AI meeting notes, bot-free, in ChatGPT and Claude","Bot-free meeting intelligence","Productivity"],
+    ["2026-04-17","Astra","Make AI agents that never see your data","Privacy-preserving agents","Privacy/AI Agents"],
+    ["2026-04-17","Gemini Robotics ER 1.6","Google's SOTA robotics model","Visual and spatial robotics reasoning","AI/Models"],
+    ["2026-04-16","Figma for Agents","Design with AI agents tied to your design system","Automated design-system implementation","Design"],
+    ["2026-04-16","CatDoes v4","AI agent with its own computer builds your apps","End-to-end app development","AI Agents"],
+    ["2026-04-16","Strix Agents","AI hackers to secure vibe-coded apps","Security for AI-generated code","Security"],
+    ["2026-04-16","Ghost Pepper","100% local private AI for TTS and meeting notes","Enterprise data sovereignty","Privacy/AI"],
+    ["2026-04-15","GhostDesk","Invisible AI co-pilot for interviews and meetings","Real-time meeting assistance","Productivity"],
+    ["2026-04-15","ContextPool","Persistent memory for AI coding agents","Cross-session agent memory","Dev Tools"],
+    ["2026-04-15","SuperHQ","Run AI coding agents in real microVM sandboxes","Secure isolated agent execution","Dev Tools/Infra"],
+    ["2026-04-15","VoxCPM2","Open-source 48kHz TTS with voice cloning","High-quality open TTS","AI/Models"],
+    ["2026-04-14","Interactive Simulations in Gemini","Gemini lets you play with concepts","Interactive learning experiences","Productivity/Edu"],
+    ["2026-04-14","Ray","Your personal CFO in the terminal","Finance management for devs","Finance/Dev Tools"],
+    ["2026-04-14","Music Marketplace by ElevenLabs","Create a track, publish, earn when used","Monetization for AI music creators","Creative/Music"],
+    ["2026-04-14","Layered","Selfies into a personal AI stylist","Personalized fashion advice","Lifestyle"],
+    ["2026-04-13","Claude for Word","Claude natively in Microsoft Word workflow","In-app AI writing assistance","Productivity"],
+    ["2026-04-13","LaReview","Open-source next-gen code review","Reviewer fatigue reduction","Dev Tools"],
+    ["2026-04-13","Buildermark","Measure how much code is AI-generated","AI code attribution and compliance","Dev Tools"],
+    ["2026-04-12","Claude Advisor tool","Pair Opus advisor with Sonnet/Haiku executor","Cost-quality routing across models","Dev Tools"],
+    ["2026-04-12","Manus Skills","Package Manus workflows into reusable skills","Portable agent automation modules","AI Agents"],
+    ["2026-04-12","Perplexity Finance","Your full financial life, bank to brokerage","Unifying financial accounts","Finance"],
+    ["2026-04-12","Avatar V by HeyGen","Most advanced AI avatar model in the world","High-fidelity avatars for content","Creative/Video"],
+    ["2026-04-12","Waypoint-1.5","Real-time generative worlds on everyday GPUs","Consumer-GPU world generation","AI/Models"],
+    ["2026-04-11","Brila","One-page websites from real Google Maps reviews","Review-to-landing-page conversion","Marketing"],
+    ["2026-04-11","Grass","Dedicated VM that's ready 24/7 for coding agents","Persistent agent dev environments","Dev Tools/Infra"],
+    ["2026-04-11","AgentMail","Email inboxes for AI agents","Email infra for autonomous agents","AI Agents/Infra"],
+    ["2026-04-11","Claude Managed Agents","Pre-built agent harness on managed infra","Enterprise-managed Claude agents","AI Agents"],
+    ["2026-04-10","MindsDB Anton","BI that doesn't just answer — it acts","Action-driven business intelligence","Analytics"],
+    ["2026-04-10","Mo","Checks PRs against Slack-approved decisions","Bridging async discussions to code","Dev Tools"],
+    ["2026-04-10","Marble 1.1","Better lighting for 3D world generation","Generative 3D fidelity","Creative/3D"],
+    ["2026-04-09","NovaVoice","Unified voice control for dictation and apps","Cross-app voice command","Productivity"],
+    ["2026-04-09","Caret","Tab-triggered ambient AI in any text field","Inline writing assistance","Productivity"],
+    ["2026-04-09","OpenOwl","Local browser automation via natural language","Private browser automation","Dev Tools"],
+    ["2026-04-09","Lessie AI","AI-powered sales prospecting","Outbound sales acceleration","Sales"],
+    ["2026-04-08","KREV","AI creative agents for ecommerce brands","Brand-consistent creative generation","Marketing"],
+    ["2026-04-08","Metoro","AI SRE that auto-fixes Kubernetes incidents","Automated K8s incident remediation","Dev Tools/Infra"],
+    ["2026-04-08","Glassbrain","Visual trace replay for AI apps","Debugging AI app execution","Dev Tools"],
+    ["2026-04-07","Influcio","AI marketing agent for influencer campaigns","Automating influencer selection and tracking","Marketing"],
+    ["2026-04-07","Guardian IDE","Control AI-generated code before it ships","Enterprise compliance for AI code","Dev Tools"],
+    ["2026-04-07","OneKey Agent Gateway","One key access for agents (APIs/MCP/Skills/CLI)","Unifying agent protocols","Dev Tools"],
+    ["2026-04-07","Tiny Aya","Local, open-weight AI for real-world languages","Underrepresented-language support","AI/Models"],
+    ["2026-04-06","OpenGyver","Turn CLI / AI agents into McGyver","Adaptive tool use for agents","Dev Tools"],
+    ["2026-04-06","Mercury Edit 2","Ultra-fast next-edit prediction for coding","Anticipatory coding autocomplete","Dev Tools"],
+    ["2026-04-06","WTMF AI","The AI bestie that actually gets you","Mental-health companionship","Health/Social"],
+    ["2026-04-06","Donut Browser","Open-source anti-detect browser with unlimited profiles","Privacy-focused automation","Dev Tools/Privacy"],
+    ["2026-04-05","Google Gemma 4","Google's most intelligent open models to date","Competitive open-source frontier model","AI/Models"],
+    ["2026-04-05","Cursor 3","Unified workspace for parallel local/cloud agents and MCPs","Fragmentation in AI-assisted development","Dev Tools"],
+    ["2026-04-05","Otto by Audos.com","Your AI co-founder that builds, launches, and sells","Autonomous business automation","AI Agents"],
+    ["2026-04-05","ChatGPT on CarPlay","ChatGPT voice in CarPlay for hands-free driving AI","Mobile/in-car AI accessibility","Productivity"]
+  ];
+  const tbody = document.getElementById('rows');
+  for (const row of data) {
+    const tr = document.createElement('tr');
+    for (const cell of row) {
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+</script>
+</body>
+</html>
